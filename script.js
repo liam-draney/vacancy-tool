@@ -171,6 +171,7 @@ const loadMap = async () => {
         });
 
         map.on('click', 'sites', (event) => {
+
             if (selectedSite) {
                 map.setFeatureState({ source: 'sites', id: selectedSite.key }, { selected: false });
             }
@@ -179,7 +180,17 @@ const loadMap = async () => {
             map.setFeatureState({ source: 'sites', id: selectedSite.key }, { selected: true });
             map.flyTo({ center: selectedSite.coordinates, zoom: 17.5, pitch: 0, bearing: 0 });
         });
-
+        map.on('click', (event) => {
+            const clicked = map.queryRenderedFeatures(event.point, { layers: ['sites'] });
+            if (clicked.length > 0) {
+                return;
+            }
+            if (selectedSite) {
+                map.setFeatureState({ source: 'sites', id: selectedSite.key }, { selected: false });
+                selectedSite = null;
+                map.easeTo({ pitch: 38, bearing: gridBearing, duration: 1500 });
+            }
+        });
         map.on('mouseenter', 'sites', () => {
             map.getCanvas().style.cursor = 'pointer';
         });
