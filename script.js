@@ -13,7 +13,9 @@ const palette = {
     label: '#8DA2B8',
     light: '#E4EAF1',
     sky: '#05080D',
-    horizon: '#1A2738'
+    horizon: '#1A2738',
+    site: '#6FA8E8',
+    siteLit: '#CFE3FA'
 };
 
 const layerColors = {
@@ -62,6 +64,7 @@ const colorProperty = {
 const removedLayers = ['building', 'road_oneway', 'road_oneway_opposite', 'landuse_residential', 'landcover_wood'];
 
 let siteData;
+let selectedSite;
 
 const loadMap = async () => {
     try {
@@ -112,6 +115,47 @@ const loadMap = async () => {
         style.light = { anchor: 'map', color: palette.light, intensity: 0.4 };
         style.sky = { 'sky-color': palette.sky, 'horizon-color': palette.horizon, 'atmosphere-blend': 0 };
 
+        style.sources.sites = {
+            type: 'geojson',
+            data: {
+                type: 'FeatureCollection',
+                features: siteData.sites.map((site) => ({
+                    type: 'Feature',
+                    id: site.key,
+                    geometry: { type: 'Point', coordinates: site.coordinates },
+                    properties: { key: site.key }
+                }))
+            }
+        };
+
+        style.layers.push({
+            id: 'sites',
+            type: 'circle',
+            source: 'sites',
+            paint: {
+                'circle-radius': 11,
+                'circle-color': ['case', ['boolean', ['feature-state', 'selected'], false], palette.siteLit, palette.site],
+                'circle-stroke-width': 1.5,
+                'circle-stroke-color': palette.ground
+            }
+        });
+
+        style.layers.push({
+            id: 'site-numbers',
+            type: 'symbol',
+            source: 'sites',
+            layout: {
+                'text-field': ['to-string', ['get', 'key']],
+                'text-font': ['Noto Sans Bold'],
+                'text-size': 13,
+                'text-allow-overlap': true,
+                'text-ignore-placement': true
+            },
+            paint: {
+                'text-color': palette.ground
+            }
+        });
+
         const map = new maplibregl.Map({
             container: 'map',
             style: style,
@@ -124,6 +168,24 @@ const loadMap = async () => {
 
         map.once('idle', () => {
             map.easeTo({ pitch: 38, bearing: gridBearing, duration: 3000 });
+        });
+
+        map.on('click', 'sites', (event) => {
+            if (selectedSite) {
+                map.setFeatureState({ source: 'sites', id: selectedSite.key }, { selected: false });
+            }
+            const clickedKey = event.features[0].id;
+            selectedSite = siteData.sites.find((site) => site.key === clickedKey);
+            map.setFeatureState({ source: 'sites', id: selectedSite.key }, { selected: true });
+            map.flyTo({ center: selectedSite.coordinates, zoom: 17.5, pitch: 0, bearing: 0 });
+        });
+
+        map.on('mouseenter', 'sites', () => {
+            map.getCanvas().style.cursor = 'pointer';
+        });
+
+        map.on('mouseleave', 'sites', () => {
+            map.getCanvas().style.cursor = '';
         });
     } catch {
         document.querySelector('#map').hidden = true;
