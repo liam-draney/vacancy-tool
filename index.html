@@ -5,14 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Vacancy Desk</title>
-    <meta name="description" content="A night map of nine vacant buildings in downtown St. Louis, the incentives each may qualify for, and the funding gap in a conversion.">
+    <meta name="description"
+        content="A night map of nine vacant buildings in downtown St. Louis, the incentives each may qualify for, and the funding gap in a conversion.">
+    <link href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link href="styles.css" rel="stylesheet">
+    <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
 <body>
-
+    <main>
+        <p class="map-message" hidden>The map could not load. Check your connection and refresh the page.</p>
+        <div id="map"></div>
+    </main>
 </body>
 
 </html>

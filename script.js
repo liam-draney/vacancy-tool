@@ -1,0 +1,134 @@
+const styleUrl = 'https://tiles.openfreemap.org/styles/dark';
+const startCenter = [-90.1958, 38.6275];
+const gridBearing = 15;
+
+const palette = {
+    ground: '#111A25',
+    water: '#030509',
+    park: '#12201F',
+    streetMinor: '#1D2836',
+    streetMajor: '#2E3C4E',
+    buildingLow: '#1E242D',
+    buildingHigh: '#4A5462',
+    label: '#8DA2B8',
+    light: '#E4EAF1',
+    sky: '#05080D',
+    horizon: '#1A2738'
+};
+
+const layerColors = {
+    background: palette.ground,
+    water: palette.water,
+    waterway: palette.water,
+    landuse_park: palette.park,
+    road_area_pier: palette.streetMinor,
+    road_pier: palette.streetMinor,
+    highway_path: palette.streetMinor,
+    highway_minor: palette.streetMinor,
+    highway_major_casing: palette.ground,
+    highway_major_inner: palette.streetMajor,
+    highway_major_subtle: palette.streetMajor,
+    highway_motorway_casing: palette.ground,
+    highway_motorway_inner: palette.streetMajor,
+    highway_motorway_subtle: palette.streetMajor,
+    railway_transit: palette.streetMinor,
+    railway_transit_dashline: palette.ground,
+    railway_minor: palette.streetMinor,
+    railway_minor_dashline: palette.ground,
+    railway: palette.streetMinor,
+    railway_dashline: palette.ground,
+    water_name: palette.label,
+    highway_name_other: palette.label,
+    highway_name_motorway: palette.label,
+    place_other: palette.label,
+    place_suburb: palette.label,
+    place_village: palette.label,
+    place_town: palette.label,
+    place_city: palette.label,
+    place_city_large: palette.label,
+    place_state: palette.label,
+    place_country_other: palette.label,
+    place_country_minor: palette.label,
+    place_country_major: palette.label
+};
+
+const colorProperty = {
+    background: 'background-color',
+    fill: 'fill-color',
+    line: 'line-color',
+    symbol: 'text-color'
+};
+
+const removedLayers = ['building', 'road_oneway', 'road_oneway_opposite', 'landuse_residential', 'landcover_wood'];
+
+let siteData;
+
+const loadMap = async () => {
+    try {
+        const sitesResponse = await fetch('data/sites.json');
+        if (!sitesResponse.ok) {
+            throw new Error('Sites did not load');
+        }
+        siteData = await sitesResponse.json();
+
+        const styleResponse = await fetch(styleUrl);
+        if (!styleResponse.ok) {
+            throw new Error('Map style did not load');
+        }
+        const style = await styleResponse.json();
+
+        style.layers = style.layers.filter((layer) => !removedLayers.includes(layer.id) && !layer.id.startsWith('aeroway') && !layer.id.startsWith('boundary'));
+
+        style.layers.forEach((layer) => {
+            const color = layerColors[layer.id];
+            if (color) {
+                layer.paint[colorProperty[layer.type]] = color;
+            }
+            if (layer.type === 'symbol') {
+                layer.paint['text-halo-color'] = palette.ground;
+                layer.paint['text-halo-blur'] = 0;
+            }
+        });
+
+        const waterLabels = style.layers.find((layer) => layer.id === 'water_name');
+        waterLabels.layout['text-font'] = ['Noto Sans Italic'];
+
+        const streetLabelIndex = style.layers.findIndex((layer) => layer.id === 'highway_name_other');
+        style.layers.splice(streetLabelIndex, 0, {
+            id: 'buildings-3d',
+            type: 'fill-extrusion',
+            source: 'openmaptiles',
+            'source-layer': 'building',
+            minzoom: 14,
+            filter: ['!', ['has', 'hide_3d']],
+            paint: {
+                'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'render_height'], 0, palette.buildingLow, 150, palette.buildingHigh],
+                'fill-extrusion-height': ['get', 'render_height'],
+                'fill-extrusion-base': ['get', 'render_min_height'],
+                'fill-extrusion-opacity': 0.9
+            }
+        });
+
+        style.light = { anchor: 'map', color: palette.light, intensity: 0.4 };
+        style.sky = { 'sky-color': palette.sky, 'horizon-color': palette.horizon, 'atmosphere-blend': 0 };
+
+        const map = new maplibregl.Map({
+            container: 'map',
+            style: style,
+            center: startCenter,
+            zoom: 15,
+            pitch: 0,
+            bearing: 0,
+            attributionControl: { compact: false }
+        });
+
+        map.once('idle', () => {
+            map.easeTo({ pitch: 38, bearing: gridBearing, duration: 3000 });
+        });
+    } catch {
+        document.querySelector('#map').hidden = true;
+        document.querySelector('.map-message').hidden = false;
+    }
+};
+
+loadMap();

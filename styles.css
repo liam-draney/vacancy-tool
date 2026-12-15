@@ -43,3 +43,27 @@ body {
     font-family: var(--font-ui);
     font-weight: 400;
 }
+
+#map {
+    height: 100vh;
+}
+
+.map-message {
+    padding: var(--space-5);
+}
+
+.maplibregl-ctrl.maplibregl-ctrl-attrib {
+    background-color: var(--panel);
+    color: var(--ink-2);
+    font-family: var(--font-ui);
+    border-radius: var(--radius-control);
+}
+
+.maplibregl-ctrl-attrib a {
+    color: var(--ink-2);
+}
+
+.maplibregl-ctrl-attrib a:focus-visible {
+    outline: var(--focus) solid var(--ink);
+    outline-offset: var(--focus);
+}
