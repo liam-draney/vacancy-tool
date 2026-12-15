@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Vacancy Desk</title>
+    <title>St. Louis Redevelopment Tool</title>
     <meta name="description"
         content="A night map of nine vacant buildings in downtown St. Louis, the incentives each may qualify for, and the funding gap in a conversion.">
     <link href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css" rel="stylesheet">
@@ -15,9 +15,38 @@
 </head>
 
 <body>
+    <header class="site-header">
+        <h1>St. Louis Redevelopment Tool</h1>
+    </header>
     <main>
-        <p class="map-message" hidden>The map could not load. Check your connection and refresh the page.</p>
-        <div id="map"></div>
+        <p class="map-message" hidden>The redevelopment map could not load. Please check your connection and refresh the
+            page.</p>
+        <div class="map-area">
+            <div id="map"></div>
+            <aside class="site-panel" aria-label="Site incentives">
+                <div class="title-block">
+                    <h2><span class="site-key"></span><span class="site-name"></span></h2>
+                    <ul class="site-facts">
+                        <li><span class="fact-label">Address</span><span class="site-address"></span></li>
+                        <li><span class="fact-label">Size</span><span class="site-size"></span></li>
+                        <li><span class="fact-label">Census tract</span><span class="site-tract"></span></li>
+                        <li><span class="fact-label">Owner</span><span class="site-owner"></span></li>
+                        <li><span class="fact-label">Status</span><span class="site-status"></span></li>
+                    </ul>
+                </div>
+                <div class="site-photos"></div>
+                <p class="site-date">Data as of Dec 13, 2026. Source: <a class="site-source"></a></p>
+                <ul class="incentive-list"></ul>
+                <p>LIHTC, New Markets Tax Credits and the Brownfield credit may also apply and are worth checking.</p>
+                <p class="disclaimer">Incentive flags are screening estimates from public information as of December 13,
+                    2026, not tax, legal or investment advice. This is a student research project, not affiliated with
+                    the City of St. Louis, SLDC, Missouri DED or any property owner.</p>
+                <div class="panel-buttons">
+                    <button class="underwriting-button">Run underwriting</button>
+                    <button class="close-button">Close</button>
+                </div>
+            </aside>
+        </div>
     </main>
 </body>
 

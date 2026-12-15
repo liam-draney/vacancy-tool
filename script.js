@@ -66,6 +66,13 @@ const removedLayers = ['building', 'road_oneway', 'road_oneway_opposite', 'landu
 let siteData;
 let selectedSite;
 
+const makeLine = (className, text) => {
+    const line = document.createElement('p');
+    line.className = className;
+    line.textContent = text;
+    return line;
+};
+
 const loadMap = async () => {
     try {
         const sitesResponse = await fetch('data/sites.json');
@@ -171,6 +178,12 @@ const loadMap = async () => {
             map.easeTo({ pitch: 38, bearing: gridBearing, duration: 3000 });
         });
 
+        const sitePanel = document.querySelector('.site-panel');
+        const photoBox = document.querySelector('.site-photos');
+        const incentiveList = document.querySelector('.incentive-list');
+        const sourceLink = document.querySelector('.site-source');
+        const closeButton = document.querySelector('.close-button');
+
         map.on('click', 'sites', (event) => {
 
             if (selectedSite) {
@@ -180,18 +193,60 @@ const loadMap = async () => {
             selectedSite = siteData.sites.find((site) => site.key === clickedKey);
             map.setFeatureState({ source: 'sites', id: selectedSite.key }, { selected: true });
             map.flyTo({ center: selectedSite.coordinates, zoom: 17.5, pitch: 0, bearing: 0 });
+
+            document.querySelector('.site-key').textContent = selectedSite.key;
+            document.querySelector('.site-name').textContent = selectedSite.name;
+            document.querySelector('.site-address').textContent = selectedSite.address;
+            document.querySelector('.site-size').textContent = selectedSite.size;
+            document.querySelector('.site-tract').textContent = selectedSite.tract;
+            document.querySelector('.site-owner').textContent = selectedSite.owner;
+            document.querySelector('.site-status').textContent = selectedSite.status;
+            sourceLink.textContent = selectedSite.source.label;
+            sourceLink.href = selectedSite.source.url;
+
+            photoBox.replaceChildren();
+            selectedSite.photos.forEach((path) => {
+                const photo = document.createElement('img');
+                photo.src = path;
+                photo.alt = `${selectedSite.name}, ${selectedSite.address}`;
+                photoBox.append(photo);
+            });
+
+            incentiveList.replaceChildren();
+            siteData.programs.forEach((program) => {
+                const siteResult = selectedSite.results[program.id];
+                const row = document.createElement('li');
+                row.append(
+                    makeLine('program-name', program.name),
+                    makeLine('program-result', siteResult.result),
+                    makeLine('program-note', siteResult.note),
+                    makeLine('program-amount', program.amount),
+                    makeLine('program-status', program.status)
+                );
+                incentiveList.append(row);
+            });
+
+            sitePanel.classList.add('is-open');
         });
+
+        const clearSelection = () => {
+            if (selectedSite) {
+                map.setFeatureState({ source: 'sites', id: selectedSite.key }, { selected: false });
+                selectedSite = null;
+                sitePanel.classList.remove('is-open');
+                map.easeTo({ center: startCenter, zoom: 15, pitch: 38, bearing: gridBearing, duration: 1500 });
+            }
+        };
+
         map.on('click', (event) => {
             const clicked = map.queryRenderedFeatures(event.point, { layers: ['sites'] });
             if (clicked.length > 0) {
                 return;
             }
-            if (selectedSite) {
-                map.setFeatureState({ source: 'sites', id: selectedSite.key }, { selected: false });
-                selectedSite = null;
-                map.easeTo({ pitch: 38, bearing: gridBearing, duration: 1500 });
-            }
+            clearSelection();
         });
+
+        closeButton.addEventListener('click', clearSelection);
         map.on('mouseenter', 'sites', () => {
             map.getCanvas().style.cursor = 'pointer';
         });
