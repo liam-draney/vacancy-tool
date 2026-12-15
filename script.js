@@ -2,6 +2,47 @@ const styleUrl = 'https://tiles.openfreemap.org/styles/dark';
 const startCenter = [-90.1958, 38.6275];
 const gridBearing = 15;
 
+const otherincome = 100;
+const vacancy = .10;
+const expenses = 0.45;
+const debtYield = 0.075;
+const qualifiedshare = 0.8;
+const historicRate = 0.45;
+const converisonRate = 0.25;
+const creditprice = 0.85;
+
+const underwriting = (rent, perunitcost, caprate, loantocost, includeConversion) => {
+    const income = (rent + otherincome) * 12;
+    const noi = income * (1 - vacancy) * (1 - expenses);
+    const value = noi / caprate;
+    const maxloan = noi / debtYield;
+    const askedLoan = perunitcost * loantocost;
+    const loan = Math.min(maxloan, askedLoan);
+    const loanCapped = maxloan < askedLoan;
+    const historic = perunitcost * qualifiedshare * historicRate * creditprice;
+    let conversion = 0;
+    if (includeConversion) {
+        converison = perunitcost * qualifiedshare * converisonRate * creditprice;
+    }
+    const equity = Math.max(0, value - loan);
+    const gap = Math.max(0, perunitcost - loan - historic - conversion - equity);
+
+    return { noi, value, loan, loanCapped, historic, converison, equity, gap };
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const palette = {
     ground: '#111A25',
     water: '#030509',
