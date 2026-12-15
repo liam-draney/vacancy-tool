@@ -95,7 +95,8 @@ const loadMap = async () => {
 
         const waterLabels = style.layers.find((layer) => layer.id === 'water_name');
         waterLabels.layout['text-font'] = ['Noto Sans Italic'];
-
+        const heightScale = 1.5;
+        const minHeight = 30;
         const streetLabelIndex = style.layers.findIndex((layer) => layer.id === 'highway_name_other');
         style.layers.splice(streetLabelIndex, 0, {
             id: 'buildings-3d',
@@ -106,8 +107,8 @@ const loadMap = async () => {
             filter: ['!', ['has', 'hide_3d']],
             paint: {
                 'fill-extrusion-color': ['interpolate', ['linear'], ['get', 'render_height'], 0, palette.buildingLow, 150, palette.buildingHigh],
-                'fill-extrusion-height': ['get', 'render_height'],
-                'fill-extrusion-base': ['get', 'render_min_height'],
+                'fill-extrusion-height': ['max', ['*', ['get', 'render_height'], heightScale], minHeight],
+                'fill-extrusion-base': ['*', ['get', 'render_min_height'], heightScale],
                 'fill-extrusion-opacity': 0.9
             }
         });
