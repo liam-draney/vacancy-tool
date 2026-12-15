@@ -22,12 +22,12 @@ const underwriting = (rent, perunitcost, caprate, loantocost, includeConversion)
     const historic = perunitcost * qualifiedshare * historicRate * creditprice;
     let conversion = 0;
     if (includeConversion) {
-        converison = perunitcost * qualifiedshare * converisonRate * creditprice;
+        conversion = perunitcost * qualifiedshare * converisonRate * creditprice;
     }
     const equity = Math.max(0, value - loan);
     const gap = Math.max(0, perunitcost - loan - historic - conversion - equity);
 
-    return { noi, value, loan, loanCapped, historic, converison, equity, gap };
+    return { noi, value, loan, loanCapped, historic, conversion, equity, gap };
 }
 
 
@@ -113,6 +113,8 @@ const makeLine = (className, text) => {
     line.textContent = text;
     return line;
 };
+
+const formatDollars = (amount) => `$${Math.round(amount).toLocaleString()}`;
 
 const loadMap = async () => {
     try {
@@ -225,6 +227,23 @@ const loadMap = async () => {
         const sourceLink = document.querySelector('.site-source');
         const closeButton = document.querySelector('.close-button');
 
+        const underwritingPanel = document.querySelector('.underwriting-panel');
+        const underwritingName = document.querySelector('.underwriting-name');
+        const underwritingButton = document.querySelector('.underwriting-button');
+        const underwritingClose = document.querySelector('.underwriting-close');
+        const rentInput = document.querySelector('#rent-input');
+        const costInput = document.querySelector('#cost-input');
+        const capInput = document.querySelector('#cap-input');
+        const ltcInput = document.querySelector('#ltc-input');
+        const creditInput = document.querySelector('#credit-input');
+        const rentValue = document.querySelector('.rent-value');
+        const costValue = document.querySelector('.cost-value');
+        const capValue = document.querySelector('.cap-value');
+        const ltcValue = document.querySelector('.ltc-value');
+        const stack = document.querySelector('.stack');
+        const gapValue = document.querySelector('.gap-value');
+        const loanWarning = document.querySelector('.loan-warning');
+
         map.on('click', 'sites', (event) => {
 
             if (selectedSite) {
@@ -275,6 +294,7 @@ const loadMap = async () => {
                 map.setFeatureState({ source: 'sites', id: selectedSite.key }, { selected: false });
                 selectedSite = null;
                 sitePanel.classList.remove('is-open');
+                underwritingPanel.classList.remove('is-open');
                 map.easeTo({ center: startCenter, zoom: 15, pitch: 38, bearing: gridBearing, duration: 1500 });
             }
         };
@@ -288,6 +308,70 @@ const loadMap = async () => {
         });
 
         closeButton.addEventListener('click', clearSelection);
+
+        const updateUnderwriting = () => {
+            const rent = Number(rentInput.value);
+            const cost = Number(costInput.value);
+            const capRate = Number(capInput.value);
+            const loanToCost = Number(ltcInput.value);
+
+            rentValue.textContent = formatDollars(rent);
+            costValue.textContent = formatDollars(cost);
+            capValue.textContent = `${capRate.toFixed(2)}%`;
+            ltcValue.textContent = `${loanToCost}%`;
+
+            const result = underwriting(rent, cost, capRate / 100, loanToCost / 100, creditInput.checked);
+
+            const groups = [
+                { name: 'Senior loan', amount: result.loan, className: 'floor-loan' },
+                { name: 'Historic credits', amount: result.historic, className: 'floor-historic' },
+                { name: 'HB 3231 credit (pending)', amount: result.conversion, className: 'floor-conversion' },
+                { name: 'Sponsor equity', amount: result.equity, className: 'floor-equity' }
+            ];
+
+            let floorsLeft = 20;
+            groups.forEach((group) => {
+                group.floors = Math.min(Math.round(group.amount / cost * 20), floorsLeft);
+                floorsLeft -= group.floors;
+            });
+            groups.push({ name: 'Funding gap', amount: result.gap, className: 'floor-gap', floors: floorsLeft });
+
+            stack.replaceChildren();
+            groups.reverse().forEach((group) => {
+                const floorColumn = document.createElement('div');
+                floorColumn.className = 'floors';
+                for (let i = 0; i < group.floors; i++) {
+                    const floor = document.createElement('div');
+                    floor.className = `floor ${group.className}`;
+                    floorColumn.append(floor);
+                }
+
+                const label = document.createElement('div');
+                label.className = 'stack-label';
+                label.append(makeLine('stack-name', group.name), makeLine('stack-amount', formatDollars(group.amount)));
+
+                const row = document.createElement('div');
+                row.className = 'stack-row';
+                row.append(floorColumn, label);
+                stack.append(row);
+            });
+
+            gapValue.textContent = formatDollars(result.gap);
+            loanWarning.textContent = `At a 7.5% debt yield the loan stops at ${formatDollars(result.loan)}, below what you asked for.`;
+            loanWarning.hidden = !result.loanCapped;
+        };
+
+        underwritingPanel.addEventListener('input', updateUnderwriting);
+
+        underwritingButton.addEventListener('click', () => {
+            underwritingName.textContent = selectedSite.name;
+            updateUnderwriting();
+            underwritingPanel.classList.add('is-open');
+        });
+
+        underwritingClose.addEventListener('click', () => {
+            underwritingPanel.classList.remove('is-open');
+        });
         map.on('mouseenter', 'sites', () => {
             map.getCanvas().style.cursor = 'pointer';
         });
