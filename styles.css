@@ -39,6 +39,13 @@ body {
     padding: 0.5rem 1rem;
     cursor: pointer;
     flex-shrink: 0;
+    color: #111A25;
+    transition: background-color 200ms;
+    text-decoration: none;
+
+    &:hover {
+        background-color: #9AA9BA;
+    }
 
     a {
         color: #111A25;
@@ -459,5 +466,18 @@ body {
 
     a:focus-visible {
         outline: 2px solid #E4EAF1;
+    }
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+
+    .photo {}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
     }
 }

@@ -20,7 +20,7 @@
 <body>
     <header class="site-header">
         <h1>St. Louis Redevelopment Tool</h1>
-        <button class="topbutton"><a href="#more">See More</a></button>
+        <a class="topbutton" href="#more">See More</a>
     </header>
     <main>
         <p class="map-message" hidden>The redevelopment map could not load. Please check your connection and refresh the
@@ -96,11 +96,21 @@
                 </div>
             </section>
         </div>
-    </main>
+        <div class="about" id="more">
 
-    <footer class="site-footer" id="more">
-        <div class="footer-top">
             <div class="textboxes">
+                <div>
+                    <h2>How to use the tool:</h2>
+                    <ol>
+                        <li>Click one of the numbered sites on the map to view its details, photos, and the incentives
+                            it likely qualifies for.</li>
+                        <li>The green boxes are likely to pass, red boxes are likely to fail, and the gray boxes are
+                            unconfirmed.</li>
+                        <li>Press the underwrite button at the bottom of the right panel. This opens the model, and
+                            allows you to test rent, cost, cap rate, and loan size sliders.</li>
+                        <li>The organge waterfall shows the gap between incentives and capital required.</li>
+                    </ol>
+                </div>
                 <div>
                     <h2>Why Downtown investment matters:</h2>
                     <p>St. Louis division between the City and the County creates a struggle for tax bases. While
@@ -171,9 +181,16 @@
                         financial model below. </p>
                 </div>
             </div>
-            <div class="photo">
+            <img src="images/skyline.jpg" class="aboutphoto" alt="Downtown St. Louis">
 
-            </div>
+
+
+        </div>
+    </main>
+
+    <footer class="site-footer" id="more">
+        <div class="footer-top">
+
         </div>
     </footer>
 </body>
