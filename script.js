@@ -11,7 +11,7 @@ const historicRate = 0.45;
 const converisonRate = 0.25;
 const creditprice = 0.85;
 
-const underwriting = (rent, perunitcost, caprate, loantocost, includeConversion) => {
+const underwriting = (rent, perunitcost, caprate, loantocost, history, includeConversion) => {
     const income = (rent + otherincome) * 12;
     const noi = income * (1 - vacancy) * (1 - expenses);
     const value = noi / caprate;
@@ -19,7 +19,10 @@ const underwriting = (rent, perunitcost, caprate, loantocost, includeConversion)
     const askedLoan = perunitcost * loantocost;
     const loan = Math.min(maxloan, askedLoan);
     const loanCapped = maxloan < askedLoan;
-    const historic = perunitcost * qualifiedshare * historicRate * creditprice;
+    let historic = 0;
+    if (history) {
+        historic = perunitcost * qualifiedshare * historicRate * creditprice;
+    }
     let conversion = 0;
     if (includeConversion) {
         conversion = perunitcost * qualifiedshare * converisonRate * creditprice;
@@ -342,7 +345,7 @@ const loadMap = async () => {
             capValue.textContent = `${capRate.toFixed(2)}%`;
             ltcValue.textContent = `${loanToCost}%`;
 
-            const result = underwriting(rent, cost, capRate / 100, loanToCost / 100, creditInput.checked);
+            const result = underwriting(rent, cost, capRate / 100, loanToCost / 100, historicInput.checked, creditInput.checked);
 
             const groups = [
                 { name: 'Senior loan', amount: result.loan, className: 'floor-loan' },

@@ -12,6 +12,9 @@
     <link href="styles.css" rel="stylesheet">
     <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js" defer></script>
     <script src="script.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -62,10 +65,12 @@
                     </p>
                     <input id="ltc-input" type="range" min="30" max="70" step="5" value="60">
                 </div>
-                <label class="credit-check"><input id="historic-input" type="checkbox" checked><span>Include historic credits
+                <label class="credit-check"><input id="historic-input" type="checkbox" checked><span>Include historic
+                        credits
                         <span class="check-result historic-result"></span></span></label>
                 <label class="credit-check"><input id="credit-input" type="checkbox" checked><span>Include the HB 3231
-                        conversion credit (enacted, not yet available) <span class="check-result conversion-result"></span></span></label>
+                        conversion credit (enacted, not yet available) <span
+                            class="check-result conversion-result"></span></span></label>
                 <p class="gap"><span>Funding gap per unit</span><span class="gap-value"></span></p>
                 <p class="loan-warning" hidden></p>
                 <div class="stack"></div>

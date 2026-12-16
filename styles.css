@@ -7,7 +7,7 @@
 body {
     background-color: #111A25;
     color: #E4EAF1;
-    font-family: Helvetica, sans-serif;
+    font-family: "Outfit", sans-serif;
 }
 
 .site-header {
@@ -61,7 +61,6 @@ body {
     padding: 1rem;
     background-color: #16202C;
     font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
     visibility: hidden;
 
     &.is-open {
@@ -144,7 +143,6 @@ body {
     }
 
     button {
-        font: inherit;
         font-weight: 600;
         color: #E4EAF1;
         background-color: #16202C;
@@ -291,7 +289,6 @@ body {
     background-color: #16202C;
     border-top: 1px solid #2C3A4A;
     font-size: 0.875rem;
-    font-variant-numeric: tabular-nums;
     transform: translateY(100%);
     visibility: hidden;
 
@@ -373,7 +370,6 @@ body {
         justify-content: center;
         gap: 0.25rem;
         padding: 0.75rem;
-        font: inherit;
         color: #111A25;
         background-color: #E4EAF1;
         border: none;
@@ -436,7 +432,7 @@ body {
 .maplibregl-ctrl.maplibregl-ctrl-attrib {
     background-color: #16202C;
     color: #9AA9BA;
-    font-family: Helvetica, sans-serif;
+    font-family: "Outfit", sans-serif;
     border-radius: 2px;
 
     a {
