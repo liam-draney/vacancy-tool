@@ -44,7 +44,9 @@
             "size": "44 stories, about 1.4M to 1.46M SF, built 1986",
             "owner": "Goldman Group entity, bought Apr. 2024 for about $3.5M to $3.6M",
             "status": "It has been vacant since 2017, and there's a plan of about $350M for over 600 apartments that depends on approved state credits, but there is no construction start.",
-            "photos": ["images/att-tower-1.jpg"],
+            "photos": [
+                "images/att-tower-1.jpg"
+            ],
             "source": {
                 "label": "St. Louis Magazine, Feb. 2026",
                 "url": "https://www.stlmag.com/business/att-tower-redevelopment-vision/"
@@ -84,7 +86,10 @@
             "size": "21 stories and about 1.2M SF. It was built around 1913.",
             "owner": "City recently reached a settlement Dec. 8, 2026 to buy it at a reduced price. The LCRA is expected to take title in late December 2026, and they're looking for developers.",
             "status": "Vacant since the old Macy's closed in 2013. They estimated the rehab to be around $300M to $400M, but they didn't specify if this was residential conversion or office.",
-            "photos": ["images/railway-exchange-1.jpg", "images/railway-exchange-2.jpg"],
+            "photos": [
+                "images/railway-exchange-1.jpg",
+                "images/railway-exchange-2.jpg"
+            ],
             "source": {
                 "label": "STLPR, Dec. 8, 2026",
                 "url": "https://www.stlpr.org/economy-business/2026-12-08/st-louis-purchase-downtown-railway-exchange-building-settlement"
@@ -124,7 +129,10 @@
             "size": "16 to 17 stories, about 177,000 SF. It was built in 1896.",
             "owner": "777 Olive St. HTC LLC John T. Campo, who bought it in Dec. 2021 for $5.M",
             "status": "Mostly vacant. There is one ground floor jeweler. There are no confirmed plans, but I watched them start exterior construction work last summer, and they still have crews out there.",
-            "photos": ["images/chemical-building-1.jpg", "images/chemical-building-2.jpg"],
+            "photos": [
+                "images/chemical-building-1.jpg",
+                "images/chemical-building-2.jpg"
+            ],
             "source": {
                 "label": "KSDK",
                 "url": "https://ksdk.com/article/news/local/business-journal/chemical-building-downtown-st-louis-buyer/63-c93c8613-db2e-479b-836a-d6708aae16a8"
@@ -164,7 +172,9 @@
             "size": "4 floors plus basement and lower level, 122,181 SF. It was built in either 1902 or 1904, but I can't find a certain source.",
             "owner": "Not confirmed",
             "status": "Marketed vacant by Cushman & Wakefield in 2025, but there is no asking price.",
-            "photos": ["images/mercantile-trust-1.jpg"],
+            "photos": [
+                "images/mercantile-trust-1.jpg"
+            ],
             "source": {
                 "label": "Cushman & Wakefield offering memo",
                 "url": "https://assets.cushmanwakefield.com/-/pmedia/242323/0/mercantile-trust-721-locust-om-final.pdf"
@@ -197,14 +207,17 @@
             "name": "Former YWCA",
             "address": "1411 Locust St.",
             "coordinates": [
-                -90.202726,
-                38.631689
+                -90.20056597057874,
+                38.63168337935097
             ],
             "tract": "1255",
             "size": "5 stories, 51,516 sf. It was built in 1911",
             "owner": "Not confirmed",
             "status": "For sale for residential or mixed-use redevelopment in Sept 2026, and when I drove by in early December, it was still listed for sale. ",
-            "photos": ["images/former-ywca-1.jpg", "images/former-ywca-2.jpg"],
+            "photos": [
+                "images/former-ywca-1.jpg",
+                "images/former-ywca-2.jpg"
+            ],
             "source": {
                 "label": "PropertyShark listing",
                 "url": "https://www.propertyshark.com/cre/commercial-property/us/mo/st-louis/downtown-west-redevelopment-opportunity/"
@@ -244,7 +257,9 @@
             "size": "2 floors, 5,282 SF, built 1913",
             "owner": "Not confirmed",
             "status": "For sale at $425,000 in Feb 2026.",
-            "photos": ["images/1011-olive-1.jpg"],
+            "photos": [
+                "images/1011-olive-1.jpg"
+            ],
             "source": {
                 "label": "CommercialCafe listing",
                 "url": "https://www.commercialcafe.com/commercial-property/us/mo/st-louis/downtown-redevelopment-opportunity/"
@@ -284,7 +299,10 @@
             "size": "Former 28 story tower on 4.2 acres, orginally built 1968-69",
             "owner": "Gateway Arch Park Foundation closed on July 9, 2025, and Cordish plans to develop it, extending their Ballpark Village portfolio.",
             "status": "Vacant between 2014 and 2025. Demolition began Nov 13 2025 with the site cleared by the end of 2027. Cordish plans about $670M of mixed-use, including class A office and luxury apartments.",
-            "photos": ["images/millennium-site-1.jpg", "images/millennium-site-2.jpg"],
+            "photos": [
+                "images/millennium-site-1.jpg",
+                "images/millennium-site-2.jpg"
+            ],
             "source": {
                 "label": "STLPR, Nov. 13, 2025",
                 "url": "https://www.stlpr.org/economy-business/2025-11-13/millennium-hotel-demolition-downtown-developer-670-million"
@@ -324,7 +342,10 @@
             "size": "Not confirmed",
             "owner": "City/LCRA (about $2.6M, Mar. 2025)",
             "status": "Condemned. The city wants demolition in early  2027, but HOK wants to save part of it.",
-            "photos": ["images/macys-garage-1.jpg", "images/macys-garage-2.jpg"],
+            "photos": [
+                "images/macys-garage-1.jpg",
+                "images/macys-garage-2.jpg"
+            ],
             "source": {
                 "label": "STLPR, Dec. 8, 2026",
                 "url": "https://www.stlpr.org/economy-business/2026-12-08/st-louis-purchase-downtown-railway-exchange-building-settlement"
@@ -364,7 +385,10 @@
             "size": "476 spaces, about 50 years old; 7 stories tall with roof parking.",
             "owner": "Land Reutilization Authority (the city land bank) since 2022",
             "status": "Vacant for 12 years. Repairs estimated at $15M, but a replacement garage about half the size is planned.",
-            "photos": ["images/tucker-garage-1.jpg", "images/tucker-garage-2.jpg"],
+            "photos": [
+                "images/tucker-garage-1.jpg",
+                "images/tucker-garage-2.jpg"
+            ],
             "source": {
                 "label": "STLPR, Aug. 26, 2026",
                 "url": "https://www.stlpr.org/government-politics-issues/2026-08-26/st-louis-demolish-long-vacant-parking-garage-downtown-revitalization"

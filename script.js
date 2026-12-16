@@ -226,16 +226,21 @@ const loadMap = async () => {
         const incentiveList = document.querySelector('.incentive-list');
         const sourceLink = document.querySelector('.site-source');
         const closeButton = document.querySelector('.close-button');
+        const incentivePanel = document.querySelector('.incentive-panel');
 
         const underwritingPanel = document.querySelector('.underwriting-panel');
         const underwritingName = document.querySelector('.underwriting-name');
-        const underwritingButton = document.querySelector('.underwriting-button');
+        const underwriteButton = document.querySelector('.underwrite-button');
+        const underwriteSite = document.querySelector('.underwrite-site');
         const underwritingClose = document.querySelector('.underwriting-close');
         const rentInput = document.querySelector('#rent-input');
         const costInput = document.querySelector('#cost-input');
         const capInput = document.querySelector('#cap-input');
         const ltcInput = document.querySelector('#ltc-input');
+        const historicInput = document.querySelector('#historic-input');
         const creditInput = document.querySelector('#credit-input');
+        const historicResult = document.querySelector('.historic-result');
+        const conversionResult = document.querySelector('.conversion-result');
         const rentValue = document.querySelector('.rent-value');
         const costValue = document.querySelector('.cost-value');
         const capValue = document.querySelector('.cap-value');
@@ -263,6 +268,10 @@ const loadMap = async () => {
             document.querySelector('.site-status').textContent = selectedSite.status;
             sourceLink.textContent = selectedSite.source.label;
             sourceLink.href = selectedSite.source.url;
+            underwriteSite.textContent = `Run the numbers for ${selectedSite.name}`;
+            [rentInput, costInput, capInput, ltcInput].forEach((input) => {
+                input.value = input.defaultValue;
+            });
 
             photoBox.replaceChildren();
             selectedSite.photos.forEach((path) => {
@@ -275,18 +284,30 @@ const loadMap = async () => {
             incentiveList.replaceChildren();
             siteData.programs.forEach((program) => {
                 const siteResult = selectedSite.results[program.id];
-                const row = document.createElement('li');
-                row.append(
-                    makeLine('program-name', program.name),
-                    makeLine('program-result', siteResult.result),
-                    makeLine('program-note', siteResult.note),
-                    makeLine('program-amount', program.amount),
-                    makeLine('program-status', program.status)
+                const li = document.createElement('li');
+                if (siteResult.result === 'Likely passes') {
+                    li.classList.add('passes');
+                } else if (siteResult.result === 'Fails') {
+                    li.classList.add('fails');
+                }
+                const head = document.createElement('p');
+                head.className = 'program-head';
+                const name = document.createElement('span');
+                name.className = 'program-name';
+                name.textContent = program.name;
+                const result = document.createElement('span');
+                result.textContent = siteResult.result;
+                head.append(name, result);
+                li.append(
+                    head,
+                    makeLine('program-status', program.status),
+                    makeLine('program-amount', program.amount)
                 );
-                incentiveList.append(row);
+                incentiveList.append(li);
             });
 
             sitePanel.classList.add('is-open');
+            incentivePanel.classList.add('is-open');
         });
 
         const clearSelection = () => {
@@ -295,6 +316,7 @@ const loadMap = async () => {
                 selectedSite = null;
                 sitePanel.classList.remove('is-open');
                 underwritingPanel.classList.remove('is-open');
+                incentivePanel.classList.remove('is-open');
                 map.easeTo({ center: startCenter, zoom: 15, pitch: 38, bearing: gridBearing, duration: 1500 });
             }
         };
@@ -363,8 +385,12 @@ const loadMap = async () => {
 
         underwritingPanel.addEventListener('input', updateUnderwriting);
 
-        underwritingButton.addEventListener('click', () => {
+        underwriteButton.addEventListener('click', () => {
             underwritingName.textContent = selectedSite.name;
+            historicInput.checked = selectedSite.results.historic.result === 'Likely passes';
+            creditInput.checked = selectedSite.results.conversion.result === 'Likely passes';
+            historicResult.textContent = `(${selectedSite.results.historic.result} for this site)`;
+            conversionResult.textContent = `(${selectedSite.results.conversion.result} for this site)`;
             updateUnderwriting();
             underwritingPanel.classList.add('is-open');
         });

@@ -39,11 +39,18 @@ body {
     height: 100%;
 }
 
+.site-footer {
+    padding: 1.5rem;
+    font-size: 0.75rem;
+    color: #9AA9BA;
+    border-top: 1px solid #2C3A4A;
+}
+
 .site-panel,
 .underwriting-panel {
     position: absolute;
     top: 0;
-    bottom: 1.25rem;
+    bottom: 11.25rem;
     width: 24rem;
     z-index: 1;
     overflow-y: auto;
@@ -117,12 +124,12 @@ body {
 
     .site-photos {
         display: flex;
+        flex-direction: column;
         gap: 0.5rem;
 
         img {
-            flex: 1;
-            min-width: 0;
-            height: 8rem;
+            width: 100%;
+            height: 14rem;
             object-fit: cover;
         }
     }
@@ -131,38 +138,13 @@ body {
         color: #E4EAF1;
     }
 
-    .incentive-list {
-        list-style: none;
-
-        li {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-            padding: 0.75rem 0;
-            border-top: 1px solid #2C3A4A;
-        }
-
-        li:last-child {
-            border-bottom: 1px solid #2C3A4A;
-        }
-    }
-
-    .program-name {
-        font-weight: 600;
-    }
-
-    .program-note,
-    .disclaimer {
-        color: #9AA9BA;
-    }
-
     .panel-buttons {
         display: flex;
         gap: 0.75rem;
     }
 
     button {
-        font-family: Helvetica, sans-serif;
+        font: inherit;
         font-weight: 600;
         color: #E4EAF1;
         background-color: #16202C;
@@ -215,6 +197,10 @@ body {
         display: flex;
         align-items: flex-start;
         gap: 0.5rem;
+    }
+
+    .check-result {
+        color: #9AA9BA;
     }
 
     .stack {
@@ -286,6 +272,160 @@ body {
 
     .underwriting-note {
         color: #9AA9BA;
+    }
+}
+
+.incentive-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 11.25rem;
+    z-index: 1;
+    overflow-y: auto;
+    scrollbar-color: #2C3A4A #16202C;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem 1.5rem;
+    background-color: #16202C;
+    border-top: 1px solid #2C3A4A;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    transform: translateY(100%);
+    visibility: hidden;
+
+    &.is-open {
+        transform: translateY(0);
+        visibility: visible;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: transform 200ms ease-out, visibility 200ms;
+    }
+
+    .incentive-row {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .incentive-list {
+        flex: 5;
+        min-width: 0;
+        list-style: none;
+        display: flex;
+        gap: 0.5rem;
+
+        li {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.125rem;
+            padding: 0.5rem;
+            border: 2px solid #2C3A4A;
+            border-radius: 2px;
+            font-size: 0.75rem;
+
+            @media (prefers-reduced-motion: no-preference) {
+                transition: background-color 150ms, border-color 150ms;
+            }
+        }
+
+
+
+        li.passes {
+            border-color: green;
+        }
+
+        li.fails {
+
+            border-color: red;
+        }
+
+        li.passes:hover {
+            border-color: green;
+            background-color: darkslategrey;
+        }
+
+        li.fails:hover {
+
+            border-color: red;
+            background-color: darkslategrey;
+        }
+    }
+
+    .program-head {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.5rem;
+    }
+
+    .program-name {
+        font-weight: 600;
+    }
+
+    .underwrite-button {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.25rem;
+        padding: 0.75rem;
+        font: inherit;
+        color: #111A25;
+        background-color: #E4EAF1;
+        border: none;
+        border-radius: 2px;
+        cursor: pointer;
+    }
+
+    .underwrite-button:hover {
+        background-color: #9AA9BA;
+    }
+
+    .underwrite-button:focus-visible {
+        outline: 2px solid #E4EAF1;
+        outline-offset: 2px;
+    }
+
+    .underwrite-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    .underwrite-site {
+        font-size: 0.75rem;
+    }
+
+    .small-print {
+        display: flex;
+        gap: 1.5rem;
+        padding-right: 22rem;
+        font-size: 0.625rem;
+        color: #9AA9BA;
+    }
+
+    @media (max-width: 900px) {
+        padding-bottom: 2rem;
+
+        .incentive-row {
+            flex-direction: column;
+        }
+
+        .small-print {
+            flex-direction: column;
+            padding-right: 0;
+        }
+
+        .incentive-list {
+            flex-wrap: wrap;
+
+            li {
+                flex-basis: calc(50% - 0.25rem);
+            }
+        }
     }
 }
 

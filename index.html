@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>St. Louis Redevelopment Tool</title>
     <meta name="description"
-        content="A night map of nine vacant buildings in downtown St. Louis, the incentives each may qualify for, and the funding gap in a conversion.">
+        content="A night map of nine vacant or underused sites in downtown St. Louis, the incentives each may qualify for, and the funding gap in a conversion.">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css" rel="stylesheet">
     <link href="styles.css" rel="stylesheet">
     <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js" defer></script>
@@ -22,7 +23,8 @@
             page.</p>
         <div class="map-area">
             <div id="map"></div>
-            <aside class="site-panel" aria-label="Site incentives">
+            <aside class="site-panel" aria-label="Site details">
+                <div class="site-photos"></div>
                 <div class="title-block">
                     <h2><span class="site-key"></span><span class="site-name"></span></h2>
                     <ul class="site-facts">
@@ -33,47 +35,67 @@
                         <li><span class="fact-label">Status</span><span class="site-status"></span></li>
                     </ul>
                 </div>
-                <div class="site-photos"></div>
                 <p class="site-date">Data as of Dec 13, 2026. Source: <a class="site-source"></a></p>
-                <ul class="incentive-list"></ul>
-                <p>LIHTC, New Markets Tax Credits and the Brownfield credit may also apply and are worth checking.</p>
-                <p class="disclaimer">Incentive flags are screening estimates from public information as of December 13,
-                    2026, not tax, legal or investment advice. This is a student research project, not affiliated with
-                    the City of St. Louis, SLDC, Missouri DED or any property owner.</p>
                 <div class="panel-buttons">
-                    <button class="underwriting-button">Run underwriting</button>
                     <button class="close-button">Close</button>
                 </div>
             </aside>
             <aside class="underwriting-panel" aria-label="Underwriting">
                 <h2 class="underwriting-name"></h2>
                 <div class="slider">
-                    <p class="slider-head"><label for="rent-input">Rent per unit per month</label><output class="rent-value" for="rent-input"></output></p>
+                    <p class="slider-head"><label for="rent-input">Rent per unit per month</label><span
+                            class="rent-value"></span></p>
                     <input id="rent-input" type="range" min="1300" max="2650" step="50" value="1750">
                 </div>
                 <div class="slider">
-                    <p class="slider-head"><label for="cost-input">Total cost per unit</label><output class="cost-value" for="cost-input"></output></p>
+                    <p class="slider-head"><label for="cost-input">Total cost per unit</label><span
+                            class="cost-value"></span></p>
                     <input id="cost-input" type="range" min="275000" max="560000" step="5000" value="400000">
                 </div>
                 <div class="slider">
-                    <p class="slider-head"><label for="cap-input">Exit cap rate</label><output class="cap-value" for="cap-input"></output></p>
+                    <p class="slider-head"><label for="cap-input">Exit cap rate</label><span class="cap-value"></span>
+                    </p>
                     <input id="cap-input" type="range" min="6.25" max="7.75" step="0.25" value="7">
                 </div>
                 <div class="slider">
-                    <p class="slider-head"><label for="ltc-input">Loan to cost</label><output class="ltc-value" for="ltc-input"></output></p>
+                    <p class="slider-head"><label for="ltc-input">Loan to cost</label><span class="ltc-value"></span>
+                    </p>
                     <input id="ltc-input" type="range" min="30" max="70" step="5" value="60">
                 </div>
-                <label class="credit-check"><input id="credit-input" type="checkbox" checked>Include the HB 3231 conversion credit (enacted, not yet available)</label>
+                <label class="credit-check"><input id="historic-input" type="checkbox" checked><span>Include historic credits
+                        <span class="check-result historic-result"></span></span></label>
+                <label class="credit-check"><input id="credit-input" type="checkbox" checked><span>Include the HB 3231
+                        conversion credit (enacted, not yet available) <span class="check-result conversion-result"></span></span></label>
                 <p class="gap"><span>Funding gap per unit</span><span class="gap-value"></span></p>
                 <p class="loan-warning" hidden></p>
                 <div class="stack"></div>
-                <p class="underwriting-note">Per-unit figures, using the same assumptions for every site. The 80% qualified share and 85-cent credit price are industry convention, not sourced. Counting the same costs toward both historic and conversion credits is an open legal question.</p>
+                <p class="underwriting-note">Per-unit figures, using the same assumptions for every site. The 80%
+                    qualified share and 85-cent credit price are industry convention, not sourced. Counting the same
+                    costs toward both historic and conversion credits is an open legal question.</p>
                 <div class="panel-buttons">
                     <button class="underwriting-close">Close</button>
                 </div>
             </aside>
+            <section class="incentive-panel" aria-label="Incentives">
+                <div class="incentive-row">
+                    <ul class="incentive-list"></ul>
+                    <button class="underwrite-button"><span class="underwrite-title">Underwrite</span><span
+                            class="underwrite-site"></span></button>
+                </div>
+                <div class="small-print">
+                    <p class="other-programs">LIHTC, New Markets Tax Credits and the Brownfield credit may also apply
+                        and are worth checking.</p>
+                    <p class="disclaimer">Screening estimates from public information as of Dec 13, 2026. Not tax, legal
+                        or investment advice. Student project, not affiliated with any agency or owner.</p>
+                </div>
+            </section>
         </div>
     </main>
+
+    <footer class="site-footer">
+        <p>I am going to flush this out more than just footer, a paragraph tryna convince people to develop in downtown
+            st. louis, and then like my personal background and then my past project.</p>
+    </footer>
 </body>
 
 </html>
