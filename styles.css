@@ -16,6 +16,8 @@ body {
     align-items: center;
     padding: 0 1.5rem;
     border-bottom: 1px solid #2C3A4A;
+    flex-direction: row;
+    justify-content: space-between;
 
     h1 {
         font-size: 2rem;
@@ -26,6 +28,22 @@ body {
         h1 {
             font-size: 1.25rem;
         }
+    }
+}
+
+.topbutton {
+    font-weight: 600;
+    background-color: #E0913A;
+    border: 0px solid #000000;
+    border-radius: 2px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+
+    a {
+        color: #111A25;
+        font-style: normal;
+        text-decoration: none;
     }
 }
 
