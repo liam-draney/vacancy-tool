@@ -393,14 +393,19 @@ body {
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 0.25rem;
-        padding: 0.75rem;
-        color: #111A25;
-        background-color: #E4EAF1;
-        border: none;
+        align-items: flex-start;
+        gap: .25rem;
+        padding: 1rem 1.25rem;
+        font: inherit;
+        text-align: left;
+        color: #E4EAF1;
+        background-color: #e0903acc;
+        border: 1px solid #E4EAF1;
         border-radius: 2px;
         cursor: pointer;
+        transition: background-color 200ms, color 200ms;
     }
+
 
     .underwrite-button:hover {
         background-color: #9AA9BA;
@@ -510,7 +515,7 @@ body {
     }
 
     .aboutphoto {
-        width: 26rem;
+        width: 40rem;
         flex-shrink: 0;
         align-self: flex-start;
         position: sticky;

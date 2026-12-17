@@ -10,24 +10,24 @@
             "id": "conversion",
             "name": "Missouri office-to-residential conversion credit (HB 3231)",
             "amount": "Up to 25% of qualified conversion expenditures",
-            "status": "Enacted, not yet available"
+            "status": "Enacted, but it's not available yet"
         },
         {
             "id": "reserve",
             "name": "HB 3231 reserve for buildings over 750,000 SF",
             "amount": "Half of the $50M yearly cap",
-            "status": "Enacted, not yet available"
+            "status": "Enacted, but it's not available yet"
         },
         {
             "id": "oz",
             "name": "Opportunity Zone 2.0",
-            "amount": "Deferral up to five years, 10% basis step-up at year five, fair-market-value basis election after 10 years",
-            "status": "Enacted, not yet available"
+            "amount": "Deferral up to five years with a 10% basis step-up at year five, and fair market value basis election after 10 years",
+            "status": "Enacted, but it's not available yet"
         },
         {
             "id": "local",
             "name": "Tax abatement or TIF",
-            "amount": "Abatement up to 100% of the tax increase, 10 years by default and 25 at most; TIF up to 15% of total development cost",
+            "amount": "Abatement up to 100% of the tax increase. 10 years by default and up to 25 at most. TIF is up to 15% of total development cost",
             "status": "Requires approval"
         }
     ],
@@ -54,11 +54,11 @@
             "results": {
                 "historic": {
                     "result": "Likely passes",
-                    "note": "National Register listed 2022"
+                    "note": "National Register listed in 2022"
                 },
                 "conversion": {
                     "result": "Likely passes",
-                    "note": "Office building, about 40 years old; whether it falls inside the future innovation zone is not confirmed"
+                    "note": "Office building, about 40 years old. Whether it falls inside the future innovation zone is not yet confirmed"
                 },
                 "reserve": {
                     "result": "Likely passes",
@@ -97,11 +97,11 @@
             "results": {
                 "historic": {
                     "result": "Likely passes",
-                    "note": "After a private transfer; a government owner can't claim historic credits"
+                    "note": "After a private transfer because a government owner can't claim historic credits"
                 },
                 "conversion": {
                     "result": "Likely passes",
-                    "note": "Prior office use confirmed Dec. 13 (office floors above the store)"
+                    "note": "Prior office use confirmed Dec. 13 with office floors above the Macy's"
                 },
                 "reserve": {
                     "result": "Likely passes",
@@ -126,7 +126,7 @@
                 38.628611
             ],
             "tract": "1256",
-            "size": "16 to 17 stories, about 177,000 SF. It was built in 1896.",
+            "size": "16 to 17 stories about 177,000 SF. It was built in 1896.",
             "owner": "777 Olive St. HTC LLC John T. Campo, who bought it in Dec. 2021 for $5.M",
             "status": "Mostly vacant. There is one ground floor jeweler. There are no confirmed plans, but I watched them start exterior construction work last summer, and they still have crews out there.",
             "photos": [
@@ -140,11 +140,11 @@
             "results": {
                 "historic": {
                     "result": "Likely passes",
-                    "note": "If its National Register listing is confirmed"
+                    "note": "It is on the National Register now"
                 },
                 "conversion": {
                     "result": "Likely passes",
-                    "note": "Office building, only if converted to apartments (a hotel isn't residential)"
+                    "note": "Only can be used if converted to apartments (but a hotel isn't residential)"
                 },
                 "reserve": {
                     "result": "Fails",
@@ -169,7 +169,7 @@
                 38.62967069918615
             ],
             "tract": "1256",
-            "size": "4 floors plus basement and lower level, 122,181 SF. It was built in either 1902 or 1904, but I can't find a certain source.",
+            "size": "4 floors plus a basement and lower level, 122,181 SF. It was built in either 1902 or 1904, but I can't find a certain source.",
             "owner": "Not confirmed",
             "status": "Marketed vacant by Cushman & Wakefield in 2025, but there is no asking price.",
             "photos": [
@@ -182,11 +182,11 @@
             "results": {
                 "historic": {
                     "result": "Unknown",
-                    "note": "National Register status not stated"
+                    "note": "National Register status isn't stated"
                 },
                 "conversion": {
                     "result": "Unknown",
-                    "note": "Whether bank use counts as office is not confirmed"
+                    "note": "If bank use counts as office is not confirmed, but very likely"
                 },
                 "reserve": {
                     "result": "Fails",
@@ -213,7 +213,7 @@
             "tract": "1255",
             "size": "5 stories, 51,516 sf. It was built in 1911",
             "owner": "Not confirmed",
-            "status": "For sale for residential or mixed-use redevelopment in Sept 2026, and when I drove by in early December, it was still listed for sale. ",
+            "status": "For sale for residential or mixed-use redevelopment in Sept 2026, and when I drove by in early December, it was still listed for sale. Update, the property has now been sold. See details in the section below. ",
             "photos": [
                 "images/former-ywca-1.jpg",
                 "images/former-ywca-2.jpg"
@@ -225,7 +225,7 @@
             "results": {
                 "historic": {
                     "result": "Unknown",
-                    "note": "Whether it is contributing in a National Register district is not confirmed"
+                    "note": "If it is contributing in a National Register district is not confirmed"
                 },
                 "conversion": {
                     "result": "Unknown",
@@ -254,7 +254,7 @@
                 38.629477
             ],
             "tract": "1256",
-            "size": "2 floors, 5,282 SF, built 1913",
+            "size": "2 floors, 5,282 SF, and built 1913",
             "owner": "Not confirmed",
             "status": "For sale at $425,000 in Feb 2026.",
             "photos": [
@@ -267,7 +267,7 @@
             "results": {
                 "historic": {
                     "result": "Unknown",
-                    "note": "Historic status not confirmed; a state credit under $275K is exempt from the cap"
+                    "note": "Historic status isn't confirmed, but a state credit under $275K is exempt from the cap"
                 },
                 "conversion": {
                     "result": "Fails",
@@ -341,7 +341,7 @@
             "tract": "1256",
             "size": "Not confirmed",
             "owner": "City/LCRA (about $2.6M, Mar. 2025)",
-            "status": "Condemned. The city wants demolition in early  2027, but HOK wants to save part of it.",
+            "status": "Condemned. The city wants demolition in early 2027, but HOK wants to save part of it.",
             "photos": [
                 "images/macys-garage-1.jpg",
                 "images/macys-garage-2.jpg"
@@ -357,11 +357,11 @@
                 },
                 "conversion": {
                     "result": "Fails",
-                    "note": "No building to convert"
+                    "note": "No building to convert. Retail on first floor."
                 },
                 "reserve": {
                     "result": "Fails",
-                    "note": "No building to convert"
+                    "note": "No building to convert. Retail on first floor."
                 },
                 "oz": {
                     "result": "Likely passes",
@@ -382,7 +382,7 @@
                 38.630186
             ],
             "tract": "1256",
-            "size": "476 spaces, about 50 years old; 7 stories tall with roof parking.",
+            "size": "476 spaces, about 50 years old, and I estimate 7 stories tall with roof parking.",
             "owner": "Land Reutilization Authority (the city land bank) since 2022",
             "status": "Vacant for 12 years. Repairs estimated at $15M, but a replacement garage about half the size is planned.",
             "photos": [
