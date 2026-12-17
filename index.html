@@ -11,16 +11,21 @@
     <link href="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.css" rel="stylesheet">
     <link href="styles.css" rel="stylesheet">
     <script src="https://unpkg.com/maplibre-gl@5.23.0/dist/maplibre-gl.js" defer></script>
-    <script src="script.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
     <header class="site-header">
-        <h1>St. Louis Redevelopment Tool</h1>
-        <a class="topbutton" href="#more">See More</a>
+        <div class="branding">
+            <span class="logo"></span>
+            <div>
+                <h1>St. Louis Redevelopment Tool</h1>
+            </div>
+        </div>
+        <a class="topbutton" href="#more">Read the Story</a>
     </header>
     <main>
         <p class="map-message" hidden>The redevelopment map could not load. Please check your connection and refresh the
@@ -100,15 +105,19 @@
             <div class="textboxes">
                 <div>
                     <h2>How to use the tool:</h2>
-                    <ol>
-                        <li>Click one of the numbered sites on the map to view its details, photos, and the incentives
+                    <ul class="steps">
+                        <li><span class="num">1</span>Click one of the numbered sites on the map to view its details,
+                            photos, and the incentives
                             it likely qualifies for.</li>
-                        <li>The green boxes are likely to pass, red boxes are likely to fail, and the gray boxes are
+                        <li><span class="num">2</span>The green boxes are likely to pass, red boxes are likely to fail,
+                            and the gray boxes are
                             unconfirmed.</li>
-                        <li>Press the underwrite button in the bottom panel. This opens the model, and
+                        <li><span class="num">3</span>Press the underwrite button in the bottom panel. This opens the
+                            model, and
                             allows you to test rent, cost, cap rate, and loan size sliders.</li>
-                        <li>The orange waterfall shows the gap between incentives and capital required.</li>
-                    </ol>
+                        <li><span class="num">4</span>The orange waterfall shows the gap between incentives and capital
+                            required.</li>
+                    </ul>
                 </div>
                 <div>
                     <h2>Why Downtown investment matters:</h2>
@@ -187,12 +196,32 @@
 
 
         </div>
-
+        <div class="mypastwork">
+            <h2>See my past work</h2>
+            <div class="work">
+                <div class="work-item">
+                    <h3>The Handlan investor pitch</h3>
+                    <iframe src="files/HandlanSeniorLivingSalian.pdf" title="The Handlan investor pitch deck"></iframe>
+                    <a href="files/HandlanSeniorLivingSalian.pdf" target="_blank">Open the pitch deck</a>
+                </div>
+                <div class="work-item">
+                    <h3>The Handlan financial model</h3>
+                    <iframe src="files/TheHandlan_SalianGroupModel.pdf" title="The Hanland financial model"></iframe>
+                    <a href="files/TheHandlan_SalianGroupModel.xlsx" download>Download the Excel model</a>
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer class="site-footer">
         <div class="footer-top">
-
+            <p>St. Louis Redevelopment Tool is my research project. All the incentive flags are estimates based on
+                public
+                information from December 9, 2026. It is not professional tax, legal or investment advice, just my
+                research.</p>
+            <p>All the site photos are by Liam Draney. Skyline photo by stlariels. Map data from OpenStreetMap and the
+                tiles
+                by OpenFreeMap.</p>
         </div>
     </footer>
 </body>
