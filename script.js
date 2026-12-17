@@ -187,7 +187,7 @@ const loadMap = async () => {
             type: 'circle',
             source: 'sites',
             paint: {
-                'circle-radius': 11,
+                'circle-radius': 11, //11//
                 'circle-color': ['case', ['boolean', ['feature-state', 'selected'], false], palette.siteLit, palette.site],
                 'circle-stroke-width': 1.5,
                 'circle-stroke-color': palette.ground
@@ -201,7 +201,7 @@ const loadMap = async () => {
             layout: {
                 'text-field': ['to-string', ['get', 'key']],
                 'text-font': ['Noto Sans Bold'],
-                'text-size': 13,
+                'text-size': 13, //13//
                 'text-allow-overlap': true,
                 'text-ignore-placement': true
             },
@@ -408,7 +408,7 @@ const loadMap = async () => {
         map.on('mouseleave', 'sites', () => {
             map.getCanvas().style.cursor = '';
         });
-    } catch {
+    } catch (error) {
         document.querySelector('#map').hidden = true;
         document.querySelector('.map-message').hidden = false;
     }

@@ -485,9 +485,14 @@ body {
 .about {
     display: flex;
     gap: 3rem;
-    max-width: 75rem;
-    margin: 0 auto;
+
     padding: 4rem 1.5rem;
+    position: relative;
+
+    background: linear-gradient(rgb(17 26 37 / 80%), rgb(17 26 37 / 80%)),
+        url(images/ariel.jpg) center/cover;
+
+    ;
 
     .aboutphoto {
         width: 26rem;
@@ -495,6 +500,7 @@ body {
         align-self: flex-start;
         position: sticky;
         top: 1.5rem;
+        z-index: 1;
 
         img {
             display: block;
@@ -512,12 +518,15 @@ body {
         }
     }
 
-    .about-text {
+    .textboxes {
         flex: 1;
         min-width: 0;
         display: flex;
         flex-direction: column;
         gap: 2.5rem;
+        position: relative;
+        z-index: 1;
+        max-width: 48rem;
     }
 
     h2 {
